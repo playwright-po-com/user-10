@@ -25,7 +25,8 @@ export class LoginModal extends BaseModal {
 
   constructor(page: Page) {
     super(page, page.locator('.modal-login'));
-    this.title = this.root.locator('.login-title');
+    // Docker: .login-title / .login-subtitle; Azure: .login-header
+    this.title = this.root.locator('.login-title, .login-header');
     this.subtitle = this.root.locator('.login-subtitle');
     this.emailInput = this.root.locator('#basic_email');
     this.passwordInput = this.root.locator('#basic_password');
