@@ -16,10 +16,11 @@ export class ClubCard extends BaseComponent {
     this.clubTags = this.root.locator('.club-tags');
     this.description = this.root.locator('.description');
     this.rating = this.root.locator('.ant-rate');
-    this.detailsLink = this.root.getByRole('link', {
-      name: this.DETAILS_LINK_LABEL,
-      exact: true,
-    });
+    // На Azure в картці може бути 2 лінки «Детальніше» (button + /dev path) — беремо видимий перший.
+    this.detailsLink = this.root
+      .locator('a.details-button, #detailButton a')
+      .or(this.root.getByRole('link', { name: this.DETAILS_LINK_LABEL, exact: true }))
+      .first();
   }
 
   async openDetails(): Promise<void> {

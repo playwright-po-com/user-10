@@ -15,7 +15,8 @@ export default defineConfig({
   use: {
     headless: true,
     trace: 'on',
-    baseURL: 'http://localhost/',
+    // Docker: 'http://localhost/' | Azure when local stack is down
+    baseURL: 'http://speak-ukrainian.eastus2.cloudapp.azure.com/dev/',
     locale: 'uk-UA',
   },
   projects: [
